@@ -8,9 +8,23 @@ searchBtn.addEventListener("click", searchPokemon);
 
 function searchPokemon() {
 
-    const name = searchInput.value;
+    const name = searchInput.value.trim().toLowerCase();
 
-    message.textContent = "Searching for " + name;
+    if (name === "") {
+        message.textContent = "Please enter a Pokemon name";
+        return;
+    }
 
-    console.log(name);
+    const url = "https://github.com/mariamasl/PokemonsClient" + name;
+
+    fetch(url)
+        .then(response => response.json())
+        .then(data => {
+            console.log(data);
+        })
+        .catch(error => {
+            console.log(error);
+            message.textContent = "Search failed";
+        });
 }
+
